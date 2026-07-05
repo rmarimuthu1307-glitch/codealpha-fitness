@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeAlpha Fitness Tracker</title>
+    <!-- Link your existing CSS style sheet here -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Optional basic styles for verification setup — remove or modify as needed */
+        .progress-container { width: 100%; background: #e0e0e0; height: 20px; border-radius: 10px; margin: 15px 0; overflow: hidden; }
+        #progress-fill { height: 100%; width: 0%; background: #22c55e; transition: width 0.4s ease; }
+        .activity-item { padding: 8px; border-bottom: 1px solid #eee; list-style: none; display: flex; justify-content: space-between; }
+        .burned-amt { font-weight: bold; color: #ef4444; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Fitness Dashboard</h1>
+
+        <!-- 1. Daily Progression Displays -->
+        <div class="progression-card">
+            <h3>Daily Progress</h3>
+            <p>Calories Burned: <span id="total-calories">0</span> / 2000 kcal</p>
+            <div class="progress-container">
+                <div id="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- 2. Manual Activity Logging Form -->
+        <div class="form-card">
+            <h3>Log Activity Manually</h3>
+            <form id="activity-form">
+                <div class="form-group">
+                    <label for="activity-type">Activity Type:</label>
+                    <select id="activity-type" required>
+                        <option value="">-- Select Exercise --</option>
+                        <option value="Running">Running 🏃‍♂️</option>
+                        <option value="Cycling">Cycling 🚴‍♂️</option>
+                        <option value="Weightlifting">Weightlifting 🏋️‍♂️</option>
+                        <option value="Swimming">Swimming 🏊‍♂️</option>
+                        <option value="Yoga">Yoga 🧘‍♂️</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="duration">Duration (Minutes):</label>
+                    <input type="number" id="duration" placeholder="e.g. 30" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="calories">Calories Burned (kcal):</label>
+                    <input type="number" id="calories" placeholder="e.g. 250" min="1" required>
+                </div>
+
+                <button type="submit" id="sync-btn">Sync to Cloud 🔥</button>
+            </form>
+        </div>
+
+        <!-- 3. Live Cloud Activity History Section -->
+        <div class="history-card">
+            <h3>Live Cloud Activity History</h3>
+            <ul id="history-list">
+                <!-- Live entries from Firestore database will stream directly into here -->
+            </ul>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- FIREBASE SDK CORE ENGINES (v8 Production Link) -->
+    <!-- ========================================== -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <!-- ========================================== -->
+    <!-- YOUR LOCAL CUSTOM SCRIPT (Must run after SDK loads) -->
+    <!-- ========================================== -->
+    <script src="script.js"></script>
+
+</body>
+</html>
